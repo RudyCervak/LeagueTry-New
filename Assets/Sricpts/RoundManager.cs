@@ -16,6 +16,7 @@ namespace LeagueTry
         public PickupRandomizer pickupRandomizer;
         public DefenderSpawner defenderSpawner;
         public ConversionKick conversionKick;
+        public KickoffSequence kickoffSequence;
 
         [Min(1)] public int triesPerConversion = 5;
 
@@ -37,6 +38,9 @@ namespace LeagueTry
 
         [HideInInspector] public float lastTryTime = -10f;
         [HideInInspector] public float lastTackleTime = -10f;
+
+        public bool IsKickoffActive =>
+            kickoffSequence != null && kickoffSequence.IsRunning;
 
         private bool tryRequested;
         private bool tackleRequested;
@@ -99,15 +103,23 @@ namespace LeagueTry
 
             ResetPlayer();
             UpdateLivesAndRecord();
+
+            // Start the opening kick after preparing the pitch.// Iniciamos la patada de saque después de preparar el campo.
+
+            if (kickoffSequence != null)
+            {
+                kickoffSequence.BeginKickoff(this);
+            }
         }
 
         public void RequestTry(PitchMovement enteringPlayer)
         {
-            // Only the assigned player can score.// Solo el jugador asignado puede anotar.
+            // Only the assigned player can score during normal play.// Solo el jugador asignado puede anotar durante el juego normal.
 
             if (enabled &&
                 !isGameOver &&
                 !isConversionActive &&
+                !IsKickoffActive &&
                 enteringPlayer == player)
             {
                 tryRequested = true;
@@ -116,11 +128,12 @@ namespace LeagueTry
 
         public void RequestTackle(PitchMovement enteringPlayer)
         {
-            // Ignore invalid or duplicate requests.// Ignoramos solicitudes incorrectas o repetidas.
+            // Ignore invalid requests and tackles during the opening kick.// Ignoramos solicitudes incorrectas y tackles durante la patada de saque.
 
             if (!enabled ||
                 isGameOver ||
                 isConversionActive ||
+                IsKickoffActive ||
                 enteringPlayer != player ||
                 tryRequested ||
                 tackleRequested)
@@ -143,9 +156,9 @@ namespace LeagueTry
 
         private void LateUpdate()
         {
-            // Stop processing results after the game ends.// Dejamos de procesar resultados cuando termina la partida.
+            // Wait until the opening kick finishes before processing play.// Esperamos a que termine la patada de saque antes de procesar el juego.
 
-            if (isGameOver)
+            if (isGameOver || IsKickoffActive)
             {
                 return;
             }

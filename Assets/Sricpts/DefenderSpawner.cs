@@ -22,18 +22,13 @@ namespace LeagueTry
             new List<RugbyDefender>();
 
         private int startingCount;
-        private int preparedRound = -1;
 
         public void PrepareRound(RoundManager rounds)
         {
-            if (!enabled || rounds == null || rounds.isGameOver)
-            {
-                return;
-            }
-
-            // Prepare each round only once, even after losing a life.// Preparamos cada ronda una sola vez, incluso después de perder una vida.
-
-            if (preparedRound == rounds.currentRound)
+            if (!enabled ||
+                rounds == null ||
+                rounds.player == null ||
+                rounds.isGameOver)
             {
                 return;
             }
@@ -107,10 +102,31 @@ namespace LeagueTry
                 defenders.Add(newDefender);
             }
 
-            // Spread defenders along the pitch and preserve their height.// Distribuimos los defensores a lo largo del campo y conservamos su altura.
+            // Keep the spawn area inside the player's pitch limits.// Mantenemos el área de aparición dentro de los límites del campo del jugador.
 
-            float firstZ = Mathf.Min(minimumZ, maximumZ);
-            float lastZ = Mathf.Max(minimumZ, maximumZ);
+            float pitchMinimumZ = Mathf.Min(
+                rounds.player.minimum3D.y,
+                rounds.player.maximum3D.y
+            );
+
+            float pitchMaximumZ = Mathf.Max(
+                rounds.player.minimum3D.y,
+                rounds.player.maximum3D.y
+            );
+
+            float firstZ = Mathf.Clamp(
+                Mathf.Min(minimumZ, maximumZ),
+                pitchMinimumZ,
+                pitchMaximumZ
+            );
+
+            float lastZ = Mathf.Clamp(
+                Mathf.Max(minimumZ, maximumZ),
+                pitchMinimumZ,
+                pitchMaximumZ
+            );
+
+            // Reset defenders every attempt so they do not remain near the player spawn.// Reiniciamos los defensores en cada intento para que no permanezcan cerca del inicio del jugador.
 
             for (int i = 0; i < defenders.Count; i++)
             {
@@ -139,10 +155,8 @@ namespace LeagueTry
                     positionAlongPitch
                 );
 
-                body.position = position;
+                defender.ResetForAttempt(position);
             }
-
-            preparedRound = rounds.currentRound;
         }
     }
 }

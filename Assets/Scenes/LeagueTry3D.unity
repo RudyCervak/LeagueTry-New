@@ -1264,9 +1264,13 @@ MonoBehaviour:
   safeJumpHeight: 0.45
   minimumX: -14
   maximumX: 14
-  startingSpeed: 7.5
-  speedPerRound: 2
+  startingSpeed: 2
+  speedPerRound: 0.5
   maximumSpeed: 20
+  detectionDistance: 18
+  turnSpeed: 120
+  resetDelay: 0.8
+  playerSpeedLimit: 0.85
 --- !u!136 &380281664
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2383,6 +2387,92 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 781847323}
   m_CullTransparentMesh: 1
+--- !u!1 &803160504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 803160507}
+  - component: {fileID: 803160506}
+  - component: {fileID: 803160505}
+  m_Layer: 0
+  m_Name: KickoffBall
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!23 &803160505
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803160504}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 2ba494ca5a45586459586f657a3a70f3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &803160506
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803160504}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &803160507
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803160504}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.4, y: 0.4, z: 0.7}
+  m_LocalScale: {x: 4, y: 0.4, z: 0.7}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &887257383
 GameObject:
   m_ObjectHideFlags: 0
@@ -3345,7 +3435,7 @@ Transform:
   m_GameObject: {fileID: 1474640391}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.7, z: 32}
+  m_LocalPosition: {x: 0.4, y: 0.7, z: 0.7}
   m_LocalScale: {x: 4, y: 0.4, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3648,6 +3738,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1565587493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1565587494}
+  m_Layer: 0
+  m_Name: KickoffStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1565587494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565587493}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.7, z: 54}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1570850400
 GameObject:
   m_ObjectHideFlags: 0
@@ -3906,6 +4027,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1658157318}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1663363328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1663363329}
+  m_Layer: 0
+  m_Name: CatchPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1663363329
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1663363328}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2060790413}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1668070522
 GameObject:
   m_ObjectHideFlags: 0
@@ -4908,9 +5060,13 @@ MonoBehaviour:
   safeJumpHeight: 0.45
   minimumX: -14
   maximumX: 14
-  startingSpeed: 8
-  speedPerRound: 2
+  startingSpeed: 2
+  speedPerRound: 0.5
   maximumSpeed: 20
+  detectionDistance: 18
+  turnSpeed: 120
+  resetDelay: 0.8
+  playerSpeedLimit: 0.85
 --- !u!136 &1911726682
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5015,6 +5171,7 @@ GameObject:
   - component: {fileID: 1960330739}
   - component: {fileID: 1960330740}
   - component: {fileID: 1960330741}
+  - component: {fileID: 1960330742}
   m_Layer: 0
   m_Name: RoundManager
   m_TagString: Untagged
@@ -5042,6 +5199,7 @@ MonoBehaviour:
   pickupRandomizer: {fileID: 1960330739}
   defenderSpawner: {fileID: 1960330740}
   conversionKick: {fileID: 1960330741}
+  kickoffSequence: {fileID: 1960330742}
   triesPerConversion: 5
   startingLives: 5
   mainMenuScene: MainMenu
@@ -5143,6 +5301,26 @@ MonoBehaviour:
   arcHeight: 5
   missOffset: 8
   resultDuration: 1.5
+--- !u!114 &1960330742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960330736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 259c40fe9edad704d96611c19fc12147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  kickoffBall: {fileID: 1474640394}
+  kickoffStart: {fileID: 1565587494}
+  catchPoint: {fileID: 1663363329}
+  preparationTime: 0.6
+  flightDuration: 2.5
+  arcHeight: 6
+  catchPause: 0.4
+  spinSpeed: 360
 --- !u!1 &1971706251
 GameObject:
   m_ObjectHideFlags: 0
@@ -5463,6 +5641,7 @@ Transform:
   m_Children:
   - {fileID: 980546746}
   - {fileID: 1738239022}
+  - {fileID: 1663363329}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2060790414
@@ -5600,9 +5779,13 @@ MonoBehaviour:
   safeJumpHeight: 0.45
   minimumX: -14
   maximumX: 14
-  startingSpeed: 5
-  speedPerRound: 2
+  startingSpeed: 2
+  speedPerRound: 0.5
   maximumSpeed: 20
+  detectionDistance: 18
+  turnSpeed: 120
+  resetDelay: 0.8
+  playerSpeedLimit: 0.85
 --- !u!136 &2106386154
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5751,5 +5934,7 @@ SceneRoots:
   - {fileID: 1210516995}
   - {fileID: 1344083123}
   - {fileID: 1474640394}
+  - {fileID: 803160507}
   - {fileID: 1031002375}
   - {fileID: 1971706254}
+  - {fileID: 1565587494}
